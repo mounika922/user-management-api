@@ -3,7 +3,7 @@ const fs = require("fs");
 const { v4: uuidv4 } = require("uuid");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
@@ -20,9 +20,7 @@ const writeData = (data) => {
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
 };
 
-//
 //  1. GET /users (with search, sort)
-//
 app.get("/", (req, res) => {
   res.send("User API is running");
 });
@@ -52,9 +50,9 @@ app.get("/users", (req, res) => {
   res.json(users);
 });
 
-//
+
 // 2. GET /users/:id
-//
+
 app.get("/users/:id", (req, res) => {
   const users = readData();
   const user = users.find((u) => u.id === req.params.id);
@@ -66,9 +64,7 @@ app.get("/users/:id", (req, res) => {
   res.json(user);
 });
 
-//
 // 3. POST /users
-//
 app.post("/users", (req, res) => {
   const users = readData();
 
@@ -85,9 +81,9 @@ app.post("/users", (req, res) => {
   res.status(201).json(newUser);
 });
 
-//
+
 //  4. PUT /users/:id
-//
+
 app.put("/users/:id", (req, res) => {
   let users = readData();
 
@@ -107,9 +103,9 @@ app.put("/users/:id", (req, res) => {
   res.json(users[index]);
 });
 
-//
+
 // 5. DELETE /users/:id
-//
+
 app.delete("/users/:id", (req, res) => {
   let users = readData();
 
@@ -124,9 +120,9 @@ app.delete("/users/:id", (req, res) => {
   res.json({ message: "User deleted successfully" });
 });
 
-//
+
 //  Start Server
-//
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 })
